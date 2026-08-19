@@ -1,0 +1,54 @@
+-- 1. High Value Sales
+SELECT *
+FROM superstore_sales
+WHERE Sales > 1000;
+
+-- 2. Technology Products
+SELECT
+    `Product Name`,
+    Category,
+    Sales,
+    Profit
+FROM superstore_sales
+WHERE Category = 'Technology';
+
+-- 3. Technology Products with Sales > 500
+SELECT
+    `Product Name`,
+    Sales,
+    Profit
+FROM superstore_sales
+WHERE Category = 'Technology'
+AND Sales > 500;
+
+-- 4. Furniture OR Office Supplies
+SELECT
+    Category,
+    `Product Name`,
+    Sales
+FROM superstore_sales
+WHERE Category='Furniture'
+OR Category='Office Supplies';
+
+-- 5. Sales Between 500 and 1000
+SELECT
+    `Order ID`,
+    `Customer Name`,
+    Sales
+FROM superstore_sales
+WHERE Sales BETWEEN 500 AND 1000;
+
+-- 6. East and West Regions
+SELECT
+    `Customer Name`,
+    Region,
+    Sales
+FROM superstore_sales
+WHERE Region IN ('East','West');
+
+-- 7. Customer Name Starts with A
+SELECT
+    `Customer Name`
+FROM superstore_sales
+WHERE `Customer Name` LIKE 'A%';
+
